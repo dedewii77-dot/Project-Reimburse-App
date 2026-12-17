@@ -1,0 +1,22 @@
+import { createServerClient } from "@supabase/ssr";
+import { NextResponse, type NextRequest } from "next/server";
+import { SUPABASE_KEY, SUPABASE_URL, isDemo } from "./server";
+
+/** Menyegarkan token sesi Supabase pada tiap request. Tidak melakukan apa pun di mode demo. */
+export async function perbaruiSesi(request: NextRequest) {
+  let response = NextResponse.next({ request });
+  if (isDemo) return response;
+
+  const supabase = createServerClient(SUPABASE_URL, SUPABASE_KEY, {
+    cookies: {
+      getAll: () => request.cookies.getAll(),
+      setAll(list) {
+        list.forEach(({ name, value }) => request.cookies.set(name, value));
+        response = NextResponse.next({ request });
+        list.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+      },
+    },
+  });
+  await supabase.auth.getUser();
+  return response;
+}

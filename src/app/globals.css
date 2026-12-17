@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-50: #effaf9;
+  --color-brand-100: #d6f2ef;
+  --color-brand-200: #b0e5e1;
+  --color-brand-300: #7dd1cd;
+  --color-brand-400: #46b6b3;
+  --color-brand-500: #249b99;
+  --color-brand-600: #0d807d;
+  --color-brand-700: #0b6866;
+  --color-brand-800: #0b5453;
+  --color-brand-900: #0b4545;
+  --color-ink: #12262b;
+  --color-muted: #5d7077;
+  --color-line: #e3ecee;
+  --color-canvas: #f4f8f8;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@utility card {
+  @apply rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(16,40,45,0.04)];
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700;
+}
+@utility btn-outline {
+  @apply btn border border-line bg-white text-ink hover:bg-brand-50;
+}
+@utility btn-danger {
+  @apply btn bg-red-600 text-white hover:bg-red-700;
+}
+@utility field {
+  @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-brand-500 focus:outline-2 focus:outline-brand-200;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-semibold text-ink;
+}
