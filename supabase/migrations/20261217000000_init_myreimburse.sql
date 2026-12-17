@@ -4,7 +4,7 @@
 --   (+ kategori, agar batas kebijakan tersimpan terpisah dari klaim).
 -- Semua perubahan status/penulisan klaim lewat fungsi RPC (security definer) yang
 -- menegakkan alur: Diajukan -> Disetujui atasan -> Dibayar, cabang Perlu perbaikan / Ditolak.
--- BELUM diterapkan ke database mana pun. Terapkan hanya setelah ditinjau.
+-- Diterapkan ke project Supabase pada 2026-12-17 (atas persetujuan pemilik).
 
 -- ---------------------------------------------------------------- tipe
 create type public.peran_t as enum ('karyawan', 'atasan', 'finance');

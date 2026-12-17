@@ -1,9 +1,9 @@
 # Supabase untuk MyReimburse
 
-File di sini **belum diterapkan** ke database mana pun.
+Migrasi sudah diterapkan ke project Supabase pada 2026-12-17.
 
-1. Tinjau `migrations/20261217000000_init_myreimburse.sql`.
-2. Terapkan ke project Supabase (SQL editor, atau `supabase db push`).
+1. Migrasi: `migrations/20261217000000_init_myreimburse.sql` dan `20261217000100_cabut_execute_fungsi_trigger.sql`.
+2. Untuk database baru: terapkan berurutan (SQL editor, atau `supabase db push`).
 3. Buat akun lewat Auth. Profil dibuat otomatis dengan peran `karyawan`. Ubah peran dan atasan lewat SQL:
 
    ```sql
