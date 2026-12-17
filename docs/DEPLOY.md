@@ -16,6 +16,9 @@ Import repo `dedewii77-dot/Project-Reimburse-App` (framework: Next.js, root: `/`
 
 Keduanya memang publik (dipakai browser); keamanan data dijaga RLS. **Tanpa keduanya aplikasi jatuh ke mode demo**, jadi pastikan terisi di Production.
 
+### Insight AI (Gemini, opsional)
+Tambahkan `GEMINI_API_KEY` (Production dan Preview, tandai **Sensitive**). Jangan pakai awalan `NEXT_PUBLIC_`. Kunci hanya dibaca route `/api/insight` di server; tombol Insight AI di Beranda memanggilnya. Opsional `GEMINI_MODEL`. Setelah menambah variabel, redeploy agar terbaca.
+
 ## 4. Domain lewat Cloudflare DNS
 Tambahkan domain di Vercel (Project, Settings, Domains), lalu di Cloudflare DNS:
 - apex (`contoh.com`): record `A` ke `76.76.21.21`

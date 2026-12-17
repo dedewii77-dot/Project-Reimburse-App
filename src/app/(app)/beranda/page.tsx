@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ChevronRight, CircleCheck, CircleX, FileText, Plus, Wallet } from "lucide-react";
+import { InsightAI } from "@/components/InsightAI";
 import { DaftarPengajuan, type Params } from "@/components/DaftarPengajuan";
 import { wajibMasuk } from "@/lib/auth";
 import { repo } from "@/lib/data";
@@ -25,9 +26,12 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
           <h1 className="text-3xl font-extrabold tracking-tight">Halo, {user.nama.split(" ")[0]}!</h1>
           <p className="mt-1 text-muted">Kelola pengajuan reimbursement Anda dengan mudah.</p>
         </div>
-        <Link href="/pengajuan/baru" className="btn-primary px-5 py-3 text-base">
-          <Plus className="h-5 w-5" aria-hidden /> Pengajuan Baru
-        </Link>
+        <div className="flex flex-wrap gap-3">
+          <InsightAI />
+          <Link href="/pengajuan/baru" className="btn-primary px-5 py-3 text-base">
+            <Plus className="h-5 w-5" aria-hidden /> Pengajuan Baru
+          </Link>
+        </div>
       </header>
 
       {user.peran !== "karyawan" && perlu > 0 && (

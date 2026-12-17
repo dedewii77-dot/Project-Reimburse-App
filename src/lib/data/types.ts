@@ -115,5 +115,22 @@ export interface Repo {
     opsi: { alasan?: string; tanggalBayar?: string; files?: FileUnggah[] },
   ): Promise<void>;
   laporan(user: Profil): Promise<LaporanData>;
+  /** Ringkasan agregat (tanpa nama/teks bebas) untuk insight AI, hanya dari klaim yang boleh dilihat user. */
+  dataInsight(user: Profil): Promise<DataInsight>;
   urlLampiran?(user: Profil, lampiran: Lampiran): Promise<string | null>;
+}
+
+export interface DataInsight {
+  cakupan: "diri_sendiri" | "tim" | "seluruh_perusahaan";
+  jumlahKlaim: number;
+  totalNominal: number;
+  rataRataNominal: number;
+  perStatus: Record<StatusKlaim, { jumlah: number; nominal: number }>;
+  perKategori: { kategori: string; jumlah: number; nominal: number; batasPerKlaim: number; melebihiBatas: number }[];
+  perBulan: { bulan: string; jumlah: number; nominal: number }[];
+  medianHariCair: number | null;
+  persenDikembalikan: number | null;
+  menungguAtasan: number;
+  melewatiSla: number;
+  menungguBayarNominal: number;
 }

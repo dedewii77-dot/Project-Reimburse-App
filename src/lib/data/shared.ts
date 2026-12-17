@@ -1,6 +1,7 @@
-import { KEBIJAKAN } from "../config";
+import { KATEGORI, KEBIJAKAN } from "../config";
 import { hariKerjaAntara, perluTindakanUser } from "../workflow";
 import type {
+  DataInsight,
   FilterKlaim,
   HasilDaftar,
   Klaim,
@@ -103,5 +104,52 @@ export function laporanDari(semua: Klaim[], riwayat: RiwayatStatus[]): LaporanDa
     perStatus,
     nominalMenungguBayar: semua.filter((k) => k.status === "disetujui_atasan").reduce((s, k) => s + k.nominal, 0),
     melewatiSla,
+  };
+}
+
+/**
+ * Agregat untuk insight AI. Sengaja TIDAK memuat nama orang, nomor klaim, tujuan, atau
+ * teks bebas lain: hanya angka dan kode kategori, supaya data pribadi tidak keluar ke penyedia AI.
+ */
+export function dataInsightDari(semua: Klaim[], riwayat: RiwayatStatus[], user: Profil, ctx: Konteks): DataInsight {
+  const rows = semua.filter((k) => k.pengajuId === user.id || dalamCakupan(user, k, ctx, "tim"));
+  const lap = laporanDari(rows, riwayat.filter((r) => rows.some((k) => k.id === r.klaimId)));
+  const statuses = Object.keys(lap.perStatus) as StatusKlaim[];
+  const perStatus = Object.fromEntries(
+    statuses.map((s) => {
+      const x = rows.filter((k) => k.status === s);
+      return [s, { jumlah: x.length, nominal: x.reduce((t, k) => t + k.nominal, 0) }];
+    }),
+  ) as DataInsight["perStatus"];
+  const perKategori = KATEGORI.map((c) => {
+    const x = rows.filter((k) => k.kategori === c.kode);
+    return {
+      kategori: c.nama,
+      jumlah: x.length,
+      nominal: x.reduce((t, k) => t + k.nominal, 0),
+      batasPerKlaim: c.batas,
+      melebihiBatas: x.filter((k) => k.nominal > c.batas).length,
+    };
+  }).filter((c) => c.jumlah > 0);
+  const bulan = new Map<string, { jumlah: number; nominal: number }>();
+  rows.forEach((k) => {
+    const b = k.tanggalPengeluaran.slice(0, 7);
+    const v = bulan.get(b) ?? { jumlah: 0, nominal: 0 };
+    bulan.set(b, { jumlah: v.jumlah + 1, nominal: v.nominal + k.nominal });
+  });
+  const total = rows.reduce((t, k) => t + k.nominal, 0);
+  return {
+    cakupan: user.peran === "finance" ? "seluruh_perusahaan" : user.peran === "atasan" ? "tim" : "diri_sendiri",
+    jumlahKlaim: rows.length,
+    totalNominal: total,
+    rataRataNominal: rows.length ? Math.round(total / rows.length) : 0,
+    perStatus,
+    perKategori,
+    perBulan: [...bulan.entries()].sort(([a], [b]) => a.localeCompare(b)).slice(-12).map(([b, v]) => ({ bulan: b, ...v })),
+    medianHariCair: lap.medianHariCair === null ? null : Math.round(lap.medianHariCair * 10) / 10,
+    persenDikembalikan: lap.persenDikembalikan,
+    menungguAtasan: lap.perStatus.diajukan,
+    melewatiSla: lap.melewatiSla,
+    menungguBayarNominal: lap.nominalMenungguBayar,
   };
 }
