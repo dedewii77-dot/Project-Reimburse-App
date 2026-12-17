@@ -4,7 +4,7 @@ import { repo } from "@/lib/data";
 import { GalatInsight, adaKunciGemini, buatInsight, type HasilInsight } from "@/lib/ai/gemini";
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 30;
+export const maxDuration = 60;
 
 const JENDELA_MS = 10 * 60_000;
 const MAKS_PER_JENDELA = 5;
