@@ -31,6 +31,9 @@ export default function Landing() {
             <a href="#manfaat" className="hidden text-sm font-semibold text-ink hover:text-brand-700 sm:inline">
               Manfaat
             </a>
+            <Link href="/daftar" className="hidden text-sm font-semibold text-ink hover:text-brand-700 sm:inline">
+              Daftar
+            </Link>
             <Link href="/masuk" className="btn-primary">
               Masuk
             </Link>

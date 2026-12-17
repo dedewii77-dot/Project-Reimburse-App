@@ -27,7 +27,7 @@ npm run test:sql   # uji migrasi + RLS + RPC di Postgres in-memory (PGlite)
 | Bagian | Lokasi |
 | --- | --- |
 | Landing page (hero memakai mockup dashboard) | `src/app/page.tsx` |
-| Login (demo / email + kata sandi Supabase) | `src/app/masuk` |
+| Login dan pendaftaran mandiri (demo / email + kata sandi Supabase) | `src/app/masuk`, `src/app/daftar` |
 | Dashboard: Beranda, Pengajuan, Persetujuan, Riwayat, Laporan, Profil, Bantuan | `src/app/(app)` |
 | Aturan alur dan izin per peran | `src/lib/workflow.ts` (cermin dari fungsi SQL `ubah_status_klaim`) |
 | Lapisan data (demo dan Supabase, antarmuka sama) | `src/lib/data` |
@@ -45,3 +45,7 @@ Diajukan → Disetujui (atasan) → Dibayar (finance). Cabang: Perlu perbaikan (
 - Kalender hari libur untuk SLA (hari kerja = Senin sampai Jumat).
 - Masa simpan bukti dan siapa boleh menghapus (PRD 5.6): belum ada kebijakan hapus di storage.
 - Pengelolaan pengguna (peran, atasan) lewat UI: sekarang lewat SQL.
+
+## Pendaftaran mandiri
+
+Halaman `/daftar` membuat akun Supabase Auth; trigger database membuat profil berperan `karyawan` (peran tidak bisa dipilih pendaftar). Bila ada tepat satu akun atasan, pendaftar baru otomatis memakainya sebagai atasan. Opsional: isi env `SIGNUP_ALLOWED_DOMAINS` (misal `kantor.co.id`) untuk membatasi domain email. Bila konfirmasi email aktif di Supabase, atur **Site URL** di Authentication, URL Configuration ke alamat situs agar tautan konfirmasi benar.
