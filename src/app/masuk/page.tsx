@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { LogIn } from "lucide-react";
 import { masukDemo } from "@/app/actions";
@@ -47,6 +48,14 @@ export default async function Masuk() {
               <LoginForm />
             )}
           </div>
+          {!demo && (
+            <p className="mt-6 text-sm text-muted">
+              Belum punya akun?{" "}
+              <Link href="/daftar" className="font-semibold text-brand-700 hover:underline">
+                Daftar
+              </Link>
+            </p>
+          )}
         </div>
       </div>
       <div className="relative hidden items-center justify-center overflow-hidden bg-brand-600 p-12 lg:flex">
