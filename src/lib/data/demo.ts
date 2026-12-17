@@ -127,6 +127,13 @@ const nowIso = () => {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:00`;
 };
 
+/** Hari ini: waktu sekarang; hari lain: tengah hari. Tidak lebih awal dari saat diajukan. */
+function waktuBayar(tanggal: string | undefined, diajukan: string) {
+  const sekarang = nowIso();
+  const w = !tanggal || tanggal === sekarang.slice(0, 10) ? sekarang : tanggal + "T12:00:00";
+  return w < diajukan ? diajukan : w;
+}
+
 function lihat(user: Profil) {
   return store().klaim.filter(
     (k) => k.pengajuId === user.id || dalamCakupan(user, k, ctx, "tim"),
@@ -196,7 +203,7 @@ export const demoRepo: Repo = {
       );
     }
     if (aksi === "bayar") {
-      k.dibayarPada = (opsi.tanggalBayar ?? nowIso().slice(0, 10)) + "T12:00:00";
+      k.dibayarPada = waktuBayar(opsi.tanggalBayar, k.diajukanPada);
     }
     s.riwayat.push({
       id: `r${s.riwayat.length + 1}-${Date.now()}`,
@@ -204,7 +211,7 @@ export const demoRepo: Repo = {
       status: k.status,
       olehId: user.id,
       olehNama: user.nama,
-      pada: aksi === "bayar" && opsi.tanggalBayar ? opsi.tanggalBayar + "T12:00:00" : nowIso(),
+      pada: aksi === "bayar" ? (k.dibayarPada as string) : nowIso(),
       alasan: opsi.alasan ?? (aksi === "bayar" ? `Tanggal bayar ${opsi.tanggalBayar}` : null),
     });
   },

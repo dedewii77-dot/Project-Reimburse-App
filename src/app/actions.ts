@@ -33,7 +33,12 @@ export async function masuk(_: StateAksi, formData: FormData): Promise<StateAksi
   if (!email || !password) return { error: "Email dan kata sandi wajib diisi." };
   const db = await supabaseServer();
   const { error } = await db.auth.signInWithPassword({ email, password });
-  if (error) return { error: "Email atau kata sandi salah." };
+  if (error) {
+    if (error.name === "AuthRetryableFetchError" || (error.status ?? 0) >= 500) {
+      return { error: "Tidak dapat menghubungi server autentikasi. Coba lagi sebentar." };
+    }
+    return { error: "Email atau kata sandi salah." };
+  }
   redirect("/beranda");
 }
 
