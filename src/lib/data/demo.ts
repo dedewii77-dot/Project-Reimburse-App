@@ -4,6 +4,7 @@ import {
   adalahAtasanPengaju,
   daftarDariKlaim,
   dalamCakupan,
+  dataInsightDari,
   laporanDari,
   ringkasanDari,
   type Konteks,
@@ -219,6 +220,9 @@ export const demoRepo: Repo = {
     const rows = lihat(user);
     const ids = new Set(rows.map((r) => r.id));
     return laporanDari(rows, store().riwayat.filter((r) => ids.has(r.klaimId)));
+  },
+  async dataInsight(user) {
+    return dataInsightDari(lihat(user), store().riwayat, user, ctx);
   },
 };
 

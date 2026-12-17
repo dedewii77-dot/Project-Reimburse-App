@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { adalahAtasanPengaju, daftarDariKlaim, laporanDari, ringkasanDari, type Konteks } from "./shared";
+import { adalahAtasanPengaju, dataInsightDari, daftarDariKlaim, laporanDari, ringkasanDari, type Konteks } from "./shared";
 import { perluTindakanUser } from "../workflow";
 import { supabaseServer } from "../supabase/server";
 import type {
@@ -167,6 +167,23 @@ export const supabaseRepo: Repo = {
       alasan: x.alasan,
     }));
     return laporanDari(klaim, riwayat);
+  },
+  async dataInsight(user) {
+    const db = await supabaseServer();
+    const [{ klaim, ctx }, r] = await Promise.all([
+      muat(db),
+      db.from("riwayat_status").select("id, klaim_id, status, oleh_id, oleh_nama, pada, alasan"),
+    ]);
+    const riwayat: RiwayatStatus[] = (r.data ?? []).map((x: any) => ({
+      id: x.id,
+      klaimId: x.klaim_id,
+      status: x.status,
+      olehId: x.oleh_id,
+      olehNama: x.oleh_nama,
+      pada: x.pada,
+      alasan: x.alasan,
+    }));
+    return dataInsightDari(klaim, riwayat, user, ctx);
   },
   async urlLampiran(_user, l) {
     if (!l.path) return null;
