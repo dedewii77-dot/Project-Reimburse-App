@@ -21,7 +21,7 @@ export function Pagination({
     Object.entries(params).forEach(([k, v]) => v && p.set(k, v));
     if (h > 1) p.set("halaman", String(h));
     const s = p.toString();
-    return s ? `${basePath}?${s}` : basePath;
+    return s ? `${basePath}${basePath.includes("?") ? "&" : "?"}${s}` : basePath;
   };
   const dari = total === 0 ? 0 : (halaman - 1) * perHalaman + 1;
   const sampai = Math.min(total, halaman * perHalaman);
